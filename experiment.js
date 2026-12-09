@@ -239,13 +239,13 @@ function makeTrial(item, phase, number, total) {
           event.preventDefault();
 
           document.querySelector(
-            '#jspsych-html-button-response-btngroup [data-choice="0"]'
+              '#jspsych-html-button-response-btngroup [data-choice="0"]'
           ).click();
         }
       };
 
       window.addEventListener('keydown', startKey);
-
+    },
     on_finish: function() {
       window.removeEventListener('keydown', startKey);
     }
@@ -434,14 +434,29 @@ mainTrials.forEach((item, i) => {
 });
 
 // Final screen, and data CSV export (I changed this for a more minimal output, eliminate what I don't need like the in HTML)
-on_finish: function() {
-  jsPsych.data.get()
-    .filter({ task: 'identification' })
-    .filterColumns([
-      'participant_code', 'phase', 'target_vowel', 'condition', 'response_vowel', 'correct', 'rt', 'rt_decision', 'replay_count'
-    ])
-    .localSave('csv', `stage-4-${participantCode}-results.csv`);
-}
+
+// Final screen, and data CSV export (I changed this for a more minimal output, eliminate what I don't need like the in HTML)
+timeline.push({
+  type: jsPsychHtmlButtonResponse,
+
+  stimulus:
+      `<h2>Finished!</h2>
+    <p>Thank you for participating!!</p>
+    <p>Please download your responses as a CSV file.</p>`,
+
+  choices: ['Download results CSV'],
+
+   on_finish: function() {
+    jsPsych.data.get()
+      .filter({ task: 'identification' })
+      .filterColumns([
+        'participant_code', 'phase', 'target_vowel', 'condition', 'response_vowel', 'correct', 'rt', 'rt_decision', 'replay_count'
+      ])
+      .localSave('csv', `stage-4-${participantCode}-results.csv`);
+  }
+});
+
+
 
 
 // Run
