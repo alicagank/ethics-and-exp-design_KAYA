@@ -1,6 +1,3 @@
-// Ali Çağan Kaya, 2026
-// Minimal Turkish vowel identification task using jsPsych.
-
 // jsPsych init, progress bar
 const jsPsych = initJsPsych({ show_progress_bar: true });
 
@@ -12,6 +9,10 @@ const timeline = [];
 timeline.push({
   type: jsPsychHtmlButtonResponse,
 
+  // DISCLAIMER: Almost all of the plain text (<p>) below had been FORMATED by AI to fit neatly to the screen,
+  // BUT all had been written by me.
+  // Writing lengthy text here can lead to clutter and long lines quite quickly,
+  // and I made a lot of changes to these texts along the way.
   stimulus: `
     <h2>About this experiment</h2>
 
@@ -41,10 +42,8 @@ timeline.push({
     </p>
 
     <p>
-        The stimuli were synthesised using Praat
-         through the Parselmouth Python library,
-         loosely guided by the static formant measurements
-         reported in previous studies.
+        The stimuli consists of my
+        own voice recordings and were manipulated using Audacity.
          Participants will listen to the stimuli
         and identify which of the eight Turkish
         vowels they hear.
@@ -56,6 +55,7 @@ timeline.push({
 });
 
 
+// Removed "synthetic" since not anymore
 timeline.push({
   type: jsPsychHtmlButtonResponse,
 
@@ -87,16 +87,17 @@ timeline.push({
 
     <p>
       <strong>Controls:</strong>
-      All stimuli are derived from the same synthetic
+      All stimuli are derived from the same
       vowels, and their presentation order is
       <strong>randomised</strong>. In addition,
       the audio playing time is subtracted from the RT. (This was particularly
-      hard to figure out.)
+      hard to figure out.) I also made the order of the practice trials the same
+      in order to see which participants paid attention.
     </p>
-
+    
     <p>
       <strong>Limitations and future work:</strong>
-      Since the stimuli are synthetic, further testing with
+      Further testing with
       native speakers and more controlled listening
       environments could be beneficial.
     </p>
@@ -111,7 +112,6 @@ timeline.push({
 
   choices: ['Continue']
 });
-
 
 
 timeline.push({
@@ -171,6 +171,7 @@ timeline.push({
 });
 
 // Part. code
+// DISCLAIMER: This part, as I stated in the video, has been copied from another homework I did during my Bachelor's.
 timeline.push({
   type: jsPsychSurveyText,
   preamble: '<h2>Turkish Vowel Identification</h2>',
@@ -192,7 +193,7 @@ timeline.push({
   }
 });
 
-// Instruction
+// Instruction text
 timeline.push({
   type: jsPsychHtmlButtonResponse,
   stimulus: `
@@ -244,7 +245,6 @@ function makeTrial(item, phase, number, total) {
       };
 
       window.addEventListener('keydown', startKey);
-    },
 
     on_finish: function() {
       window.removeEventListener('keydown', startKey);
@@ -349,7 +349,7 @@ function makeTrial(item, phase, number, total) {
           event.preventDefault();
           replay();
         }
-
+        // key shortcut 1-8, the order of the vowels are well established in Turkish as a, e, ı, i, o, ö ,u, ü
         else if (/^[1-8]$/.test(event.key)) {
           const index = Number(event.key) - 1;
 
@@ -433,22 +433,16 @@ mainTrials.forEach((item, i) => {
   timeline.push(makeTrial(item, 'main', i + 1, mainTrials.length));
 });
 
-// Final screen, and data CSV export
-timeline.push({
-  type: jsPsychHtmlButtonResponse,
-  stimulus: `
-    <h2>Finished!</h2>
-    <p>Thank you for participating!!</p>
-    <p>Please download your responses as a CSV file.</p>
-  `,
-  choices: ['Download CSV'],
+// Final screen, and data CSV export (I changed this for a more minimal output, eliminate what I don't need like the in HTML)
+on_finish: function() {
+  jsPsych.data.get()
+    .filter({ task: 'identification' })
+    .filterColumns([
+      'participant_code', 'phase', 'target_vowel', 'condition', 'response_vowel', 'correct', 'rt', 'rt_decision', 'replay_count'
+    ])
+    .localSave('csv', `stage-4-${participantCode}-results.csv`);
+}
 
-  on_finish: function() {
-    jsPsych.data.get()
-      .filter({ task: 'identification' })
-      .localSave('csv', `stage-3-${participantCode}-results.csv`);
-  }
-});
 
 // Run
 jsPsych.run(timeline);
