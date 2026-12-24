@@ -153,7 +153,7 @@ const stimuli = [];
 
 const syllables = ['bat', 'bet', 'bıt', 'bit', 'bot', 'böt', 'but', 'büt'];
 const suffixes = {
-  intact: '',
+  intact: '_int',
   silent_centre: '_sil',
   centre_only: '_cen'
 };
