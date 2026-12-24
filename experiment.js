@@ -455,13 +455,11 @@ timeline.push({
     jsPsych.data.get()
       .filter({ task: 'identification' })
       .filterColumns([
-        'participant_code', 'phase', 'target_vowel', 'condition', 'response_vowel', 'correct', 'rt', 'rt_decision', 'replay_count'
+        'participant_code', 'phase', 'target_vowel', 'condition', 'response_vowel', 'correct', 'rt', 'rt_decision', 'replay_count', 'response_method'
       ])
       .localSave('csv', `stage-4-${participantCode}-results.csv`);
   }
 });
-
-
 
 
 // Run
