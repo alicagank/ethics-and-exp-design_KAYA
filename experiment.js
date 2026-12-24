@@ -151,7 +151,6 @@ let participantCode = '';
 // One stimulus per condition
 const stimuli = [];
 
-const syllables = ['bat', 'bet', 'bıt', 'bit', 'bot', 'böt', 'but', 'büt'];
 const suffixes = {
   intact: '_int',
   silent_centre: '_sil',
@@ -160,10 +159,12 @@ const suffixes = {
 
 for (let i = 0; i < vowels.length; i++) {
   for (const condition of conditions) {
+    const number = String(i + 1).padStart(2, '0');
+
     stimuli.push({
       vowel: vowels[i],
       condition: condition,
-      file: `new_audio/${syllables[i]}${suffixes[condition]}.wav`
+      file: `new_audio/${number}${suffixes[condition]}.wav`
     });
   }
 }
