@@ -151,17 +151,23 @@ let participantCode = '';
 // One stimulus per condition
 const stimuli = [];
 
+const syllables = ['bat', 'bet', 'bıt', 'bit', 'bot', 'böt', 'but', 'büt'];
+const suffixes = {
+  intact: '',
+  silent_centre: '_sil',
+  centre_only: '_cen'
+};
+
 for (let i = 0; i < vowels.length; i++) {
   for (const condition of conditions) {
-    const number = String(i + 1).padStart(2, '0');
-
     stimuli.push({
       vowel: vowels[i],
       condition: condition,
-      file: `audio/${number}_${condition}.wav`
+      file: `new_audio/${syllables[i]}${suffixes[condition]}.wav`
     });
   }
 }
+
 
 // Load recordings
 timeline.push({
@@ -432,8 +438,6 @@ const mainTrials = jsPsych.randomization.shuffle(stimuli);
 mainTrials.forEach((item, i) => {
   timeline.push(makeTrial(item, 'main', i + 1, mainTrials.length));
 });
-
-// Final screen, and data CSV export (I changed this for a more minimal output, eliminate what I don't need like the in HTML)
 
 // Final screen, and data CSV export (I changed this for a more minimal output, eliminate what I don't need like the in HTML)
 timeline.push({
