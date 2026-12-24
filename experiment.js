@@ -24,7 +24,7 @@ timeline.push({
     </p>
 
     <p>
-      The aim of this experiment is to adapt the
+      The aim of this experiment is to adapt the CVC
       vowel identification paradigm proposed by
       Jenkins, Strange, and Edman (1983) to Turkish
       in order to better understand the role of dynamic
@@ -33,12 +33,12 @@ timeline.push({
 
     <p>
       The experiment uses three conditions:
-      <strong>intact vowels</strong>, in which the
+      <strong>intact CVC</strong>, in which the
       entire signal is preserved;
-      <strong>silent-centre vowels</strong>, in which
+      <strong>silent-centre CVC</strong>, in which
       the central 50% is replaced with silence; and
       <strong>centre-only vowels</strong>, in which
-      only the central 50% is preserved.
+      only the central 50% of the CVC is preserved.
     </p>
 
     <p>
@@ -46,7 +46,7 @@ timeline.push({
         own voice recordings and were manipulated using Audacity.
          Participants will listen to the stimuli
         and identify which of the eight Turkish
-        vowels they hear.
+        vowels they hear in each condition.
     </p>
     
   `,
@@ -99,7 +99,7 @@ timeline.push({
       <strong>Limitations and future work:</strong>
       Further testing with
       native speakers and more controlled listening
-      environments could be beneficial.
+      environments with other syllable structures like VCV or CVCV could be beneficial/interesting.
     </p>
     
         <p>
@@ -126,12 +126,12 @@ timeline.push({
 
     <h3>1. Normal (Intact)</h3>
     <img src="images/normal.png"
-         alt="Normal vowel waveform"
+         alt="Normal CVC waveform"
          class="stimulus-image">
 
     <h3>2. Silent-centre</h3>
     <img src="images/silent-centre.png"
-         alt="Silent-centre vowel waveform"
+         alt="Silent-centre CVC waveform"
          class="stimulus-image">
 
     <h3>3. Centre-only</h3>
